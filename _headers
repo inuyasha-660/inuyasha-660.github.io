@@ -1,2 +1,5 @@
 /fonts/*
     Cache-Control: public, max-age=2592000, immutable
+
+/css/*
+    Cache-Control: public, max-age=2592000, immutable
