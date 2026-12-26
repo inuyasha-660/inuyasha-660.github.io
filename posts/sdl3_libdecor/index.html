@@ -9,7 +9,7 @@ SDL_GPU Driver: Vulkan
 What desktop are you using? This is a known issue with GNOME based desktops, which use the libdecor backend.
 The root issue is libdecor not passing the resize flag through, which needs a new version of libdecor to be released to be remedied.
 
-原因应为 SDL 使用 libdecor 在 Wayland 下绘制窗口装饰，但是 libdecor 没能向下传递 resize 标志"><meta property="og:image" content="https://blog.fsunix.net/"></head><body><div class=content><header><div class=main><a href=https://blog.fsunix.net/>Croyoux</a></div><nav><a href=/tags>Tags</a>
+原因应为 SDL 使用 libdecor 在 Wayland 下绘制窗口装饰，但是 libdecor 没能向下传递 resize 标志"><meta property="og:image" content="https://blog.fsunix.net/"></head><body><div class=content><header><div class=main><a href=/>Croyoux</a></div><nav><a href=/tags>Tags</a>
 <a href=/links>Links</a>
 <a href=/about>About</a></nav></header><main><article><div class=post-container><div class=post-content><div class=title><h1 class=title>Wayland: SDL3 改变窗口大小时极其卡顿</h1><div class=meta>Posted on May 23, 2026</div></div><section class=body><p>SDL3 创建的窗口在改变大小时极其卡顿，测量 <code>while (SDL_PollEvent(&amp;event)) {}</code> 耗时大多
 在几百至上千毫秒，严重拖慢了窗口重绘</p><p>Gnome 50.1<br>SDL_GPU Driver: Vulkan<br>在基于 Gnome 的桌面上存在此问题</p><p>问题在 2025 年就已经出现<br>相关 Issue: <a href=https://github.com/libsdl-org/SDL/issues/13763>Wayland: extreme lag when resizing window</a></p><blockquote><p>What desktop are you using? This is a known issue with GNOME based desktops, which use the libdecor backend.
