@@ -30,6 +30,9 @@ The root issue is libdecor not passing the resize flag through, which needs a ne
 </span></span><span style=display:flex><span>} SDL_HitTestResult;
 </span></span></code></pre></div><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-c data-lang=c><span style=display:flex><span>SDL_HitTestResult <span style=color:#a6e22e>win_hint_cb</span>(SDL_Window <span style=color:#f92672>*</span>win, <span style=color:#66d9ef>const</span> SDL_Point <span style=color:#f92672>*</span>area, <span style=color:#66d9ef>void</span> <span style=color:#f92672>*</span>data)
 </span></span><span style=display:flex><span>{
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>int</span> height, width;
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>SDL_GetWindowSize</span>(win, <span style=color:#f92672>&amp;</span>width, <span style=color:#f92672>&amp;</span>height);
+</span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> (area<span style=color:#f92672>-&gt;</span>x <span style=color:#f92672>&lt;=</span> HIT_TEST_WIDTH) {
 </span></span><span style=display:flex><span>        <span style=color:#66d9ef>if</span> (area<span style=color:#f92672>-&gt;</span>y <span style=color:#f92672>&lt;=</span> HIT_TEST_TITLEBAR_WIDTH) <span style=color:#66d9ef>return</span> SDL_HITTEST_RESIZE_TOPLEFT;
 </span></span><span style=display:flex><span>        <span style=color:#66d9ef>if</span> (height <span style=color:#f92672>-</span> area<span style=color:#f92672>-&gt;</span>y <span style=color:#f92672>&lt;</span> HIT_TEST_WIDTH) <span style=color:#66d9ef>return</span> SDL_HITTEST_RESIZE_BOTTOMLEFT;
